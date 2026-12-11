@@ -8,8 +8,89 @@
     <link rel="stylesheet" href="../css/style.css">
   </head>
   <body data-fintax-layout data-page="dashboard" data-page-title="Overview">
-    <div data-app-content></div>
+    <div data-app-content>
+      <div class="section-heading">
+        <h2>Monthly Overview</h2>
+        <p>Current-month financial summary</p>
+      </div>
+
+      <div id="dashboardMessage" class="alert d-none" role="alert"></div>
+
+      <div class="row g-3 mb-4" id="monthlyCards">
+        <div class="col-12">
+          <div class="empty-state py-4">Loading monthly overview...</div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-12 col-xl-5">
+          <section class="dashboard-section" aria-labelledby="expenseBreakdownHeading">
+            <h3 id="expenseBreakdownHeading" class="dashboard-section-title">Expense Breakdown</h3>
+            <div class="table-responsive">
+              <table class="table table-hover">
+                <thead>
+                  <tr>
+                    <th>Category</th>
+                    <th>Currency</th>
+                    <th>Total Amount</th>
+                    <th>Transaction Count</th>
+                  </tr>
+                </thead>
+                <tbody id="expenseBreakdownTable">
+                  <tr><td colspan="4" class="text-center text-secondary">Loading...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <div class="col-12 col-xl-7">
+          <section class="dashboard-section" aria-labelledby="recentTransactionsHeading">
+            <h3 id="recentTransactionsHeading" class="dashboard-section-title">Recent Transactions</h3>
+            <div class="table-responsive">
+              <table class="table table-hover">
+                <thead>
+                  <tr>
+                    <th>Transaction</th>
+                    <th>Type</th>
+                    <th>Amount</th>
+                    <th>Currency</th>
+                    <th>Date</th>
+                  </tr>
+                </thead>
+                <tbody id="recentTransactionsTable">
+                  <tr><td colspan="5" class="text-center text-secondary">Loading...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <div class="col-12">
+          <section class="dashboard-section" aria-labelledby="monthlySummaryHeading">
+            <h3 id="monthlySummaryHeading" class="dashboard-section-title">Six-Month Summary</h3>
+            <div class="table-responsive">
+              <table class="table table-hover">
+                <thead>
+                  <tr>
+                    <th>Month</th>
+                    <th>Currency</th>
+                    <th>Total Income</th>
+                    <th>Total Expenses</th>
+                    <th>Net Cash Flow</th>
+                  </tr>
+                </thead>
+                <tbody id="monthlySummaryTable">
+                  <tr><td colspan="5" class="text-center text-secondary">Loading...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
     <script src="../bootstrap/js/bootstrap.bundle.min.js"></script>
     <script src="../js/layout.js"></script>
+    <script src="../js/dashboard.js"></script>
   </body>
 </html>
