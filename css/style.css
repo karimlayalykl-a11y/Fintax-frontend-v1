@@ -620,3 +620,62 @@ hr {
     padding: 1rem;
   }
 }
+
+.dashboard-section {
+  height: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--white);
+  padding: 1.25rem;
+}
+
+.dashboard-section-title {
+  margin: 0 0 1rem;
+  color: var(--primary-navy);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.dashboard-summary-card {
+  height: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--white);
+  padding: 1.25rem;
+}
+
+.dashboard-currency {
+  margin: 0 0 0.75rem;
+  color: var(--accent-emerald);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.dashboard-summary-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid var(--border);
+  padding: 0.65rem 0;
+  color: var(--secondary-text);
+  font-size: 0.925rem;
+}
+
+.dashboard-summary-row:first-of-type {
+  border-top: 0;
+}
+
+.dashboard-summary-row strong {
+  color: var(--main-text);
+  text-align: right;
+}
+
+.income-section {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--white);
+  padding: 1.25rem;
+}

@@ -8,8 +8,156 @@
     <link rel="stylesheet" href="../css/style.css">
   </head>
   <body data-fintax-layout data-page="income" data-page-title="Income">
-    <div data-app-content></div>
+    <div data-app-content>
+      <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 mb-4">
+        <div class="section-heading mb-0">
+          <h2>Income</h2>
+          <p>Manage income transactions and custom categories</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="openAddIncomeButton">
+          Add Income
+        </button>
+      </div>
+
+      <div id="incomeMessage" class="alert d-none" role="alert"></div>
+
+      <div class="row g-3 mb-4" id="incomeSummary">
+        <div class="col-12">
+          <div class="empty-state py-4">Loading income summary...</div>
+        </div>
+      </div>
+
+      <section class="income-section mb-4" aria-labelledby="incomeTransactionsHeading">
+        <h3 id="incomeTransactionsHeading" class="dashboard-section-title">Income Transactions</h3>
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th>Source</th>
+                <th>Category</th>
+                <th>Amount</th>
+                <th>Currency</th>
+                <th>Income Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="incomeTransactionsTable">
+              <tr><td colspan="6" class="text-center text-secondary">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="income-section" aria-labelledby="incomeCategoriesHeading">
+        <div class="d-flex align-items-center justify-content-between gap-3 mb-3">
+          <h3 id="incomeCategoriesHeading" class="dashboard-section-title mb-0">Income Categories</h3>
+          <button type="button" class="btn btn-secondary" id="openAddCategoryButton">
+            Add Category
+          </button>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Description</th>
+                <th>Type</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="incomeCategoriesTable">
+              <tr><td colspan="4" class="text-center text-secondary">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <div class="modal fade" id="incomeModal" tabindex="-1" aria-labelledby="incomeModalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="incomeModalTitle">Add Income</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <form id="incomeForm" novalidate>
+            <div class="modal-body">
+              <div id="incomeFormMessage" class="alert d-none" role="alert"></div>
+
+              <div class="mb-3">
+                <label for="incomeCategory" class="form-label">Category</label>
+                <select class="form-select" id="incomeCategory" required>
+                  <option value="">Select a category</option>
+                </select>
+              </div>
+
+              <div class="mb-3">
+                <label for="sourceName" class="form-label">Source</label>
+                <input type="text" class="form-control" id="sourceName">
+              </div>
+
+              <div class="row g-3">
+                <div class="col-sm-6">
+                  <label for="incomeAmount" class="form-label">Amount</label>
+                  <input type="number" class="form-control" id="incomeAmount" min="0.01" step="0.01" required>
+                </div>
+                <div class="col-sm-6">
+                  <label for="incomeCurrency" class="form-label">Currency</label>
+                  <input type="text" class="form-control" id="incomeCurrency" value="EGP" maxlength="3">
+                </div>
+              </div>
+
+              <div class="mt-3 mb-3">
+                <label for="incomeDate" class="form-label">Income Date</label>
+                <input type="date" class="form-control" id="incomeDate" required>
+              </div>
+
+              <div>
+                <label for="incomeDescription" class="form-label">Description</label>
+                <textarea class="form-control" id="incomeDescription" rows="3"></textarea>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+              <button type="submit" class="btn btn-primary" id="saveIncomeButton">Save Income</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="categoryModal" tabindex="-1" aria-labelledby="categoryModalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="categoryModalTitle">Add Category</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <form id="categoryForm" novalidate>
+            <div class="modal-body">
+              <div id="categoryFormMessage" class="alert d-none" role="alert"></div>
+
+              <div class="mb-3">
+                <label for="categoryName" class="form-label">Category Name</label>
+                <input type="text" class="form-control" id="categoryName" required>
+              </div>
+
+              <div>
+                <label for="categoryDescription" class="form-label">Description</label>
+                <textarea class="form-control" id="categoryDescription" rows="3"></textarea>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+              <button type="submit" class="btn btn-primary" id="saveCategoryButton">Save Category</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
     <script src="../bootstrap/js/bootstrap.bundle.min.js"></script>
     <script src="../js/layout.js"></script>
+    <script src="../js/income.js"></script>
   </body>
 </html>

@@ -8,8 +8,114 @@
     <link rel="stylesheet" href="../css/style.css">
   </head>
   <body data-fintax-layout data-page="taxes" data-page-title="Tax Management">
-    <div data-app-content></div>
+    <div data-app-content>
+      <div id="taxMessage" class="alert d-none" role="alert"></div>
+
+      <section class="income-section mb-4" aria-labelledby="taxCalculatorHeading">
+        <h2 id="taxCalculatorHeading" class="dashboard-section-title">Tax Calculator</h2>
+
+        <div class="row g-4">
+          <div class="col-12 col-lg-6">
+            <h3 class="h5" style="color: #17243A;">Employee Tax</h3>
+            <form id="employeeTaxForm" novalidate>
+              <div id="employeeTaxMessage" class="alert d-none" role="alert"></div>
+
+              <div class="mb-3">
+                <label for="monthlyGrossSalary" class="form-label">Monthly Gross Salary</label>
+                <input type="number" class="form-control" id="monthlyGrossSalary" min="0.01" step="0.01" required>
+              </div>
+
+              <div class="mb-3">
+                <label for="monthlySocialInsurance" class="form-label">Monthly Social Insurance</label>
+                <input type="number" class="form-control" id="monthlySocialInsurance" min="0" step="0.01" required>
+              </div>
+
+              <button type="submit" class="btn btn-primary" id="calculateEmployeeTaxButton">
+                Calculate Employee Tax
+              </button>
+            </form>
+          </div>
+
+          <div class="col-12 col-lg-6">
+            <h3 class="h5" style="color: #17243A;">Freelancer Tax</h3>
+            <p class="text-secondary">
+              Calculate tax using eligible EGP freelance income and deductible business expenses.
+            </p>
+            <button type="button" class="btn btn-primary" id="calculateFreelancerTaxButton">
+              Calculate Freelancer Tax
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="income-section mb-4" aria-labelledby="calculationResultsHeading">
+        <h2 id="calculationResultsHeading" class="dashboard-section-title">Calculation Results</h2>
+        <div id="calculationResults">
+          <div class="empty-state py-4">No tax calculation has been performed.</div>
+        </div>
+      </section>
+
+      <section class="income-section mb-4" aria-labelledby="taxHistoryHeading">
+        <h2 id="taxHistoryHeading" class="dashboard-section-title">Tax History</h2>
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th>Calculation Date</th>
+                <th>Income Type</th>
+                <th>Total Income</th>
+                <th>Total Deductions</th>
+                <th>Taxable Income</th>
+                <th>Estimated Tax</th>
+                <th>Currency</th>
+              </tr>
+            </thead>
+            <tbody id="taxHistoryTable">
+              <tr><td colspan="7" class="text-center text-secondary">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="income-section" aria-labelledby="annualTaxSummaryHeading">
+        <h2 id="annualTaxSummaryHeading" class="dashboard-section-title">Annual Tax Summary</h2>
+
+        <form id="annualTaxForm" class="row g-3 align-items-end mb-3" novalidate>
+          <div id="annualTaxMessage" class="col-12 alert d-none" role="alert"></div>
+          <div class="col-sm-4 col-md-3">
+            <label for="taxSummaryYear" class="form-label">Year</label>
+            <input type="number" class="form-control" id="taxSummaryYear" min="2000" max="2100" step="1" required>
+          </div>
+          <div class="col-sm-auto">
+            <button type="submit" class="btn btn-secondary" id="loadAnnualTaxSummaryButton">
+              Load Summary
+            </button>
+          </div>
+        </form>
+
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th>Calculation ID</th>
+                <th>Calculation Date</th>
+                <th>Currency</th>
+                <th>Total Income</th>
+                <th>Total Deductions</th>
+                <th>Taxable Income</th>
+                <th>Estimated Tax</th>
+              </tr>
+            </thead>
+            <tbody id="annualTaxSummaryTable">
+              <tr><td colspan="7" class="text-center text-secondary">Enter a year to load the annual summary.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
     <script src="../bootstrap/js/bootstrap.bundle.min.js"></script>
     <script src="../js/layout.js"></script>
+    <script src="../js/taxes.js"></script>
   </body>
 </html>

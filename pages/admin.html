@@ -3,13 +3,156 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Overview - FinTax</title>
+    <title>Admin Dashboard - FinTax</title>
     <link rel="stylesheet" href="../bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="../css/style.css">
   </head>
-  <body data-fintax-layout data-page="dashboard" data-page-title="Overview">
-    <div data-app-content></div>
+  <body data-fintax-layout data-page="admin" data-page-title="Admin Dashboard">
+    <div data-app-content>
+      <div id="adminMessage" class="alert d-none" role="alert"></div>
+
+      <section aria-labelledby="adminOverviewHeading" class="mb-4">
+        <h2 id="adminOverviewHeading" class="dashboard-section-title">Admin Overview</h2>
+        <div class="row g-3" id="adminOverview">
+          <div class="col-12"><div class="empty-state py-4">Loading overview...</div></div>
+        </div>
+      </section>
+
+      <section class="income-section mb-4" aria-labelledby="adminUsersHeading">
+        <h2 id="adminUsersHeading" class="dashboard-section-title">User Management</h2>
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th>User ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Joined</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminUsersTable">
+              <tr><td colspan="7" class="text-center text-secondary">Loading users...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="income-section mb-4" aria-labelledby="adminIncomeCategoriesHeading">
+        <div class="d-flex align-items-center justify-content-between gap-3 mb-3">
+          <h2 id="adminIncomeCategoriesHeading" class="dashboard-section-title mb-0">Income Categories</h2>
+          <button type="button" class="btn btn-primary" id="openAddIncomeCategoryButton">Add Income Category</button>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Income Type</th>
+                <th>Description</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminIncomeCategoriesTable">
+              <tr><td colspan="5" class="text-center text-secondary">Loading categories...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="income-section" aria-labelledby="adminExpenseCategoriesHeading">
+        <div class="d-flex align-items-center justify-content-between gap-3 mb-3">
+          <h2 id="adminExpenseCategoriesHeading" class="dashboard-section-title mb-0">Expense Categories</h2>
+          <button type="button" class="btn btn-primary" id="openAddExpenseCategoryButton">Add Expense Category</button>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Description</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminExpenseCategoriesTable">
+              <tr><td colspan="4" class="text-center text-secondary">Loading categories...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <div class="modal fade" id="incomeCategoryModal" tabindex="-1" aria-labelledby="incomeCategoryModalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="incomeCategoryModalTitle">Add Income Category</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <form id="incomeCategoryForm" novalidate>
+            <div class="modal-body">
+              <div id="incomeCategoryMessage" class="alert d-none" role="alert"></div>
+              <div class="mb-3">
+                <label for="incomeCategoryName" class="form-label">Category Name</label>
+                <input type="text" class="form-control" id="incomeCategoryName" maxlength="100" required>
+              </div>
+              <div class="mb-3">
+                <label for="incomeCategoryType" class="form-label">Income Type</label>
+                <select class="form-select" id="incomeCategoryType" required>
+                  <option value="">Select type</option>
+                  <option value="employment">Employment</option>
+                  <option value="freelance">Freelance</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div>
+                <label for="incomeCategoryDescription" class="form-label">Description</label>
+                <textarea class="form-control" id="incomeCategoryDescription" maxlength="255" rows="3"></textarea>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+              <button type="submit" class="btn btn-primary" id="saveIncomeCategoryButton">Save Category</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="expenseCategoryModal" tabindex="-1" aria-labelledby="expenseCategoryModalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="expenseCategoryModalTitle">Add Expense Category</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <form id="expenseCategoryForm" novalidate>
+            <div class="modal-body">
+              <div id="expenseCategoryMessage" class="alert d-none" role="alert"></div>
+              <div class="mb-3">
+                <label for="expenseCategoryName" class="form-label">Category Name</label>
+                <input type="text" class="form-control" id="expenseCategoryName" maxlength="100" required>
+              </div>
+              <div>
+                <label for="expenseCategoryDescription" class="form-label">Description</label>
+                <textarea class="form-control" id="expenseCategoryDescription" maxlength="255" rows="3"></textarea>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+              <button type="submit" class="btn btn-primary" id="saveExpenseCategoryButton">Save Category</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
     <script src="../bootstrap/js/bootstrap.bundle.min.js"></script>
     <script src="../js/layout.js"></script>
+    <script src="../js/admin.js"></script>
   </body>
 </html>
