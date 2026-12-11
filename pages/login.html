@@ -8,6 +8,55 @@
     <link rel="stylesheet" href="../css/style.css">
   </head>
   <body>
+    <main class="container-fluid min-vh-100 d-flex align-items-center p-0">
+      <div class="row g-0 min-vh-100 w-100">
+        <section class="col-lg-5 d-none d-lg-flex align-items-center" style="background-color: #17243A;">
+          <div class="px-5 text-white">
+            <h1 class="fw-bold mb-3">FinTax</h1>
+            <p class="mb-0" style="max-width: 420px; color: #FFFFFF;">
+              Manage income, expenses, recurring transactions and tax information from one simple application.
+            </p>
+          </div>
+        </section>
+
+        <section class="col-12 col-lg-7 d-flex align-items-center justify-content-center" style="background-color: #F7F9FC;">
+          <div class="card content-card border-0 shadow-sm m-3" style="width: 100%; max-width: 440px;">
+            <div class="card-body p-4 p-md-5">
+              <h2 class="h3 fw-bold mb-2" style="color: #17243A;">Sign in to FinTax</h2>
+              <p class="text-secondary mb-4">Enter your account details.</p>
+
+              <div id="loginMessage" class="alert d-none" role="alert"></div>
+
+              <form id="loginForm" novalidate>
+                <div class="mb-3">
+                  <label for="email" class="form-label">Email address</label>
+                  <input type="email" class="form-control" id="email" name="email" autocomplete="email" required>
+                </div>
+
+                <div class="mb-4">
+                  <label for="password" class="form-label">Password</label>
+                  <div class="input-group">
+                    <input type="password" class="form-control" id="password" name="password" autocomplete="current-password" required>
+                    <button type="button" class="btn btn-outline-secondary" id="togglePassword">Show</button>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100" id="signInButton">
+                  Sign In
+                </button>
+              </form>
+
+              <p class="text-center mt-4 mb-0">
+                Don't have an account?
+                <a href="register.html">Register</a>
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
     <script src="../bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/login.js"></script>
   </body>
 </html>
