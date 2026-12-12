@@ -24,14 +24,27 @@ var categoryDescription = document.getElementById("categoryDescription");
 var categoryModalTitle = document.getElementById("categoryModalTitle");
 var saveCategoryButton = document.getElementById("saveCategoryButton");
 
-var apiBaseUrl = "http://localhost:3000/api/v1/expense";
+var apiBaseUrl = API_BASE_URL + "/api/v1/expense";
 var expenseList = [];
 var categoryList = [];
 var editingExpenseId = null;
 var editingCategoryId = null;
 
-var expenseModal = new bootstrap.Modal(document.getElementById("expenseModal"));
-var categoryModal = new bootstrap.Modal(document.getElementById("categoryModal"));
+var expenseModal = null;
+var categoryModal = null;
+
+function getExpenseModal(elementId) {
+  var element = document.getElementById(elementId);
+  if (!element || typeof bootstrap === "undefined" || !bootstrap.Modal) {
+    return null;
+  }
+
+  try {
+    return bootstrap.Modal.getOrCreateInstance(element);
+  } catch (error) {
+    return null;
+  }
+}
 
 document.getElementById("openAddExpenseButton").addEventListener("click", function () {
   openExpenseModal();
@@ -336,7 +349,12 @@ function openExpenseModal(expenseId) {
     saveExpenseButton.textContent = "Save Expense";
   }
 
-  expenseModal.show();
+  expenseModal = getExpenseModal("expenseModal");
+  if (expenseModal) {
+    expenseModal.show();
+  } else {
+    showPageMessage("Unable to open the expense form.", "alert-danger");
+  }
 }
 
 async function saveExpense() {
@@ -410,7 +428,9 @@ async function saveExpense() {
     var data = await response.json();
 
     if (response.status === 200 || response.status === 201) {
-      expenseModal.hide();
+      if (expenseModal) {
+        expenseModal.hide();
+      }
       showPageMessage(data.message || "Expense saved successfully.", "alert-success");
       await loadTransactions();
     } else {
@@ -482,7 +502,12 @@ function openCategoryModal(categoryId) {
     saveCategoryButton.textContent = "Save Category";
   }
 
-  categoryModal.show();
+  categoryModal = getExpenseModal("categoryModal");
+  if (categoryModal) {
+    categoryModal.show();
+  } else {
+    showPageMessage("Unable to open the category form.", "alert-danger");
+  }
 }
 
 async function saveCategory() {
@@ -525,7 +550,9 @@ async function saveCategory() {
     var data = await response.json();
 
     if (response.status === 200 || response.status === 201) {
-      categoryModal.hide();
+      if (categoryModal) {
+        categoryModal.hide();
+      }
       showPageMessage(data.message || "Expense category saved successfully.", "alert-success");
       await loadCategories();
     } else {

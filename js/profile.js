@@ -7,8 +7,21 @@ var profileEmail = document.getElementById("profileEmail");
 var editProfileForm = document.getElementById("editProfileForm");
 var updateProfileButton = document.getElementById("updateProfileButton");
 
-var profileModal = new bootstrap.Modal(document.getElementById("editProfileModal"));
+var profileModal = null;
 var currentProfile = null;
+
+function getProfileModal() {
+  var element = document.getElementById("editProfileModal");
+  if (!element || typeof bootstrap === "undefined" || !bootstrap.Modal) {
+    return null;
+  }
+
+  try {
+    return bootstrap.Modal.getOrCreateInstance(element);
+  } catch (error) {
+    return null;
+  }
+}
 
 document.getElementById("openEditProfileButton").addEventListener("click", function () {
   openEditProfileModal();
@@ -23,7 +36,7 @@ loadProfile();
 
 async function loadProfile() {
   try {
-    var response = await fetch("http://localhost:3000/api/v1/users/me", {
+    var response = await fetch(API_BASE_URL + "/api/v1/users/me", {
       method: "GET",
       credentials: "include"
     });
@@ -86,7 +99,12 @@ function openEditProfileModal() {
   firstName.value = currentProfile.first_name || "";
   lastName.value = currentProfile.last_name || "";
   profileEmail.value = currentProfile.email || "";
-  profileModal.show();
+  profileModal = getProfileModal();
+  if (profileModal) {
+    profileModal.show();
+  } else {
+    showProfileMessage("Unable to open the edit profile form.", "alert-danger");
+  }
 }
 
 async function updateProfile() {
@@ -124,7 +142,7 @@ async function updateProfile() {
   updateProfileButton.disabled = true;
 
   try {
-    var response = await fetch("http://localhost:3000/api/v1/users/me", {
+    var response = await fetch(API_BASE_URL + "/api/v1/users/me", {
       method: "PUT",
       headers: {
         "Content-Type": "application/json"
@@ -144,7 +162,9 @@ async function updateProfile() {
     var data = await response.json();
 
     if (response.status === 200) {
-      profileModal.hide();
+      if (profileModal) {
+        profileModal.hide();
+      }
       showProfileMessage(data.message || "Profile updated successfully.", "alert-success");
       await loadProfile();
     } else if (response.status === 409) {

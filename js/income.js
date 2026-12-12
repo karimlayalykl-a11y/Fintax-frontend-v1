@@ -21,32 +21,56 @@ var categoryDescription = document.getElementById("categoryDescription");
 var categoryModalTitle = document.getElementById("categoryModalTitle");
 var saveCategoryButton = document.getElementById("saveCategoryButton");
 
-var apiBaseUrl = "http://localhost:3000/api/v1/income";
+var apiBaseUrl = API_BASE_URL + "/api/v1/income";
 var incomeList = [];
 var categoryList = [];
 var editingIncomeId = null;
 var editingCategoryId = null;
 
-var incomeModal = new bootstrap.Modal(document.getElementById("incomeModal"));
-var categoryModal = new bootstrap.Modal(document.getElementById("categoryModal"));
+var incomeModal = null;
+var categoryModal = null;
 
-document.getElementById("openAddIncomeButton").addEventListener("click", function () {
-  openIncomeModal();
-});
+function getIncomeModal(elementId) {
+  var element = document.getElementById(elementId);
+  if (!element || typeof bootstrap === "undefined" || !bootstrap.Modal) {
+    return null;
+  }
 
-document.getElementById("openAddCategoryButton").addEventListener("click", function () {
-  openCategoryModal();
-});
+  try {
+    return bootstrap.Modal.getOrCreateInstance(element);
+  } catch (error) {
+    return null;
+  }
+}
 
-incomeForm.addEventListener("submit", async function (event) {
-  event.preventDefault();
-  await saveIncome();
-});
+var openAddIncomeButton = document.getElementById("openAddIncomeButton");
+var openAddCategoryButton = document.getElementById("openAddCategoryButton");
 
-categoryForm.addEventListener("submit", async function (event) {
-  event.preventDefault();
-  await saveCategory();
-});
+if (openAddIncomeButton) {
+  openAddIncomeButton.addEventListener("click", function () {
+    openIncomeModal();
+  });
+}
+
+if (openAddCategoryButton) {
+  openAddCategoryButton.addEventListener("click", function () {
+    openCategoryModal();
+  });
+}
+
+if (incomeForm) {
+  incomeForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    await saveIncome();
+  });
+}
+
+if (categoryForm) {
+  categoryForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    await saveCategory();
+  });
+}
 
 loadIncomePage();
 
@@ -279,6 +303,10 @@ function renderIncomeSummary() {
 
 function openIncomeModal(incomeId) {
   editingIncomeId = null;
+  if (!incomeForm) {
+    showPageMessage("Unable to open the income form.", "alert-danger");
+    return;
+  }
   incomeForm.reset();
   incomeCurrency.value = "EGP";
   hideFormMessage(incomeFormMessage);
@@ -312,7 +340,12 @@ function openIncomeModal(incomeId) {
     saveIncomeButton.textContent = "Save Income";
   }
 
-  incomeModal.show();
+  incomeModal = getIncomeModal("incomeModal");
+  if (incomeModal) {
+    incomeModal.show();
+  } else {
+    showPageMessage("Unable to open the income form.", "alert-danger");
+  }
 }
 
 async function saveIncome() {
@@ -372,7 +405,9 @@ async function saveIncome() {
     var data = await response.json();
 
     if (response.status === 200 || response.status === 201) {
-      incomeModal.hide();
+      if (incomeModal) {
+        incomeModal.hide();
+      }
       showPageMessage(data.message || "Income saved successfully.", "alert-success");
       await loadTransactions();
     } else {
@@ -416,6 +451,10 @@ async function deleteIncome(incomeId) {
 
 function openCategoryModal(categoryId) {
   editingCategoryId = null;
+  if (!categoryForm) {
+    showPageMessage("Unable to open the category form.", "alert-danger");
+    return;
+  }
   categoryForm.reset();
   hideFormMessage(categoryFormMessage);
 
@@ -444,7 +483,12 @@ function openCategoryModal(categoryId) {
     saveCategoryButton.textContent = "Save Category";
   }
 
-  categoryModal.show();
+  categoryModal = getIncomeModal("categoryModal");
+  if (categoryModal) {
+    categoryModal.show();
+  } else {
+    showPageMessage("Unable to open the category form.", "alert-danger");
+  }
 }
 
 async function saveCategory() {
@@ -487,7 +531,9 @@ async function saveCategory() {
     var data = await response.json();
 
     if (response.status === 200 || response.status === 201) {
-      categoryModal.hide();
+      if (categoryModal) {
+        categoryModal.hide();
+      }
       showPageMessage(data.message || "Income category saved successfully.", "alert-success");
       await loadCategories();
     } else {

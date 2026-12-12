@@ -57,7 +57,7 @@ function setLoadingRows() {
 async function loadAnnualIncome(year) {
   try {
     var response = await fetch(
-      "http://localhost:3000/api/v1/reports/annual-income?year=" + year,
+      API_BASE_URL + "/api/v1/reports/annual-income?year=" + year,
       {
         method: "GET",
         credentials: "include"
@@ -99,7 +99,7 @@ async function loadAnnualIncome(year) {
 async function loadAnnualExpenses(year) {
   try {
     var response = await fetch(
-      "http://localhost:3000/api/v1/reports/annual-expenses?year=" + year,
+      API_BASE_URL + "/api/v1/reports/annual-expenses?year=" + year,
       {
         method: "GET",
         credentials: "include"
@@ -141,7 +141,7 @@ async function loadAnnualExpenses(year) {
 async function loadAnnualFinancial(year) {
   try {
     var response = await fetch(
-      "http://localhost:3000/api/v1/reports/financial-summary?year=" + year,
+      API_BASE_URL + "/api/v1/reports/financial-summary?year=" + year,
       {
         method: "GET",
         credentials: "include"
@@ -186,7 +186,7 @@ async function loadAnnualFinancial(year) {
 async function loadAnnualTax(year) {
   try {
     var response = await fetch(
-      "http://localhost:3000/api/v1/reports/tax-summary?year=" + year,
+      API_BASE_URL + "/api/v1/reports/tax-summary?year=" + year,
       {
         method: "GET",
         credentials: "include"

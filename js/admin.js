@@ -10,8 +10,21 @@ var users = [];
 var editingIncomeCategoryId = null;
 var editingExpenseCategoryId = null;
 
-var incomeCategoryModal = new bootstrap.Modal(document.getElementById("incomeCategoryModal"));
-var expenseCategoryModal = new bootstrap.Modal(document.getElementById("expenseCategoryModal"));
+var incomeCategoryModal = null;
+var expenseCategoryModal = null;
+
+function getAdminModal(elementId) {
+  var element = document.getElementById(elementId);
+  if (!element || typeof bootstrap === "undefined" || !bootstrap.Modal) {
+    return null;
+  }
+
+  try {
+    return bootstrap.Modal.getOrCreateInstance(element);
+  } catch (error) {
+    return null;
+  }
+}
 
 document.getElementById("openAddIncomeCategoryButton").addEventListener("click", function () {
   openIncomeCategoryModal();
@@ -42,7 +55,7 @@ async function loadAdminDashboard() {
 
 async function loadUsers() {
   try {
-    var response = await fetch("http://localhost:3000/api/v1/admin/users", {
+    var response = await fetch(API_BASE_URL + "/api/v1/admin/users", {
       method: "GET",
       credentials: "include"
     });
@@ -137,7 +150,7 @@ async function changeUserStatus(id, isActive) {
 
   try {
     var response = await fetch(
-      "http://localhost:3000/api/v1/admin/users/" + id + "/status",
+      API_BASE_URL + "/api/v1/admin/users/" + id + "/status",
       {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
@@ -172,7 +185,7 @@ async function changeUserRole(id, role, select) {
 
   try {
     var response = await fetch(
-      "http://localhost:3000/api/v1/admin/users/" + id + "/role",
+      API_BASE_URL + "/api/v1/admin/users/" + id + "/role",
       {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
@@ -200,7 +213,7 @@ async function changeUserRole(id, role, select) {
 
 async function loadIncomeCategories() {
   try {
-    var response = await fetch("http://localhost:3000/api/v1/admin/income-categories", {
+    var response = await fetch(API_BASE_URL + "/api/v1/admin/income-categories", {
       method: "GET",
       credentials: "include"
     });
@@ -284,7 +297,7 @@ async function changeIncomeCategoryStatus(id, isActive) {
 
   try {
     var response = await fetch(
-      "http://localhost:3000/api/v1/admin/income-categories/" + id + "/status",
+      API_BASE_URL + "/api/v1/admin/income-categories/" + id + "/status",
       {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
@@ -337,7 +350,12 @@ function openIncomeCategoryModal(id) {
     document.getElementById("saveIncomeCategoryButton").textContent = "Save Category";
   }
 
-  incomeCategoryModal.show();
+  incomeCategoryModal = getAdminModal("incomeCategoryModal");
+  if (incomeCategoryModal) {
+    incomeCategoryModal.show();
+  } else {
+    showAdminMessage("Unable to open the income category form.", "alert-danger");
+  }
 }
 
 async function saveIncomeCategory() {
@@ -366,7 +384,7 @@ async function saveIncomeCategory() {
     return;
   }
 
-  var url = "http://localhost:3000/api/v1/admin/income-categories";
+  var url = API_BASE_URL + "/api/v1/admin/income-categories";
   var method = "POST";
   if (editingIncomeCategoryId !== null) {
     url += "/" + editingIncomeCategoryId;
@@ -394,7 +412,9 @@ async function saveIncomeCategory() {
 
     var data = await response.json();
     if (response.status === 200 || response.status === 201) {
-      incomeCategoryModal.hide();
+      if (incomeCategoryModal) {
+        incomeCategoryModal.hide();
+      }
       showAdminMessage(data.message || "Income category saved successfully.", "alert-success");
       await loadIncomeCategories();
     } else if (response.status === 409) {
@@ -411,7 +431,7 @@ async function saveIncomeCategory() {
 
 async function loadExpenseCategories() {
   try {
-    var response = await fetch("http://localhost:3000/api/v1/admin/expense-categories", {
+    var response = await fetch(API_BASE_URL + "/api/v1/admin/expense-categories", {
       method: "GET",
       credentials: "include"
     });
@@ -494,7 +514,7 @@ async function changeExpenseCategoryStatus(id, isActive) {
 
   try {
     var response = await fetch(
-      "http://localhost:3000/api/v1/admin/expense-categories/" + id + "/status",
+      API_BASE_URL + "/api/v1/admin/expense-categories/" + id + "/status",
       {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
@@ -546,7 +566,12 @@ function openExpenseCategoryModal(id) {
     document.getElementById("saveExpenseCategoryButton").textContent = "Save Category";
   }
 
-  expenseCategoryModal.show();
+  expenseCategoryModal = getAdminModal("expenseCategoryModal");
+  if (expenseCategoryModal) {
+    expenseCategoryModal.show();
+  } else {
+    showAdminMessage("Unable to open the expense category form.", "alert-danger");
+  }
 }
 
 async function saveExpenseCategory() {
@@ -570,7 +595,7 @@ async function saveExpenseCategory() {
     return;
   }
 
-  var url = "http://localhost:3000/api/v1/admin/expense-categories";
+  var url = API_BASE_URL + "/api/v1/admin/expense-categories";
   var method = "POST";
   if (editingExpenseCategoryId !== null) {
     url += "/" + editingExpenseCategoryId;
@@ -597,7 +622,9 @@ async function saveExpenseCategory() {
 
     var data = await response.json();
     if (response.status === 200 || response.status === 201) {
-      expenseCategoryModal.hide();
+      if (expenseCategoryModal) {
+        expenseCategoryModal.hide();
+      }
       showAdminMessage(data.message || "Expense category saved successfully.", "alert-success");
       await loadExpenseCategories();
     } else if (response.status === 409) {
@@ -654,7 +681,7 @@ async function handleAuthStatus(status) {
     return true;
   }
   if (status === 403) {
-    showAdminMessage("Administrator access is required.", "alert-danger");
+    window.location.href = "dashboard.html";
     return true;
   }
   return false;

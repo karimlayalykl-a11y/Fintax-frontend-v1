@@ -4,7 +4,15 @@ var recentTransactionsTable = document.getElementById("recentTransactionsTable")
 var monthlySummaryTable = document.getElementById("monthlySummaryTable");
 var dashboardMessage = document.getElementById("dashboardMessage");
 
-var apiBaseUrl = "http://localhost:3000/api/v1/dashboard";
+var apiBaseUrl = API_BASE_URL + "/api/v1/dashboard";
+var redirectingToLogin = false;
+
+function redirectToLoginFor403() {
+  if (!redirectingToLogin) {
+    redirectingToLogin = true;
+    window.location.href = "login.html";
+  }
+}
 
 loadDashboard();
 
@@ -24,6 +32,11 @@ async function loadMonthlySummary() {
 
     if (response.status === 401) {
       window.location.href = "login.html";
+      return;
+    }
+
+    if (response.status === 403) {
+      redirectToLoginFor403();
       return;
     }
 
@@ -84,6 +97,11 @@ async function loadExpenseBreakdown() {
       return;
     }
 
+    if (response.status === 403) {
+      redirectToLoginFor403();
+      return;
+    }
+
     var data = await response.json();
 
     if (response.status !== 200) {
@@ -125,6 +143,11 @@ async function loadRecentTransactions() {
 
     if (response.status === 401) {
       window.location.href = "login.html";
+      return;
+    }
+
+    if (response.status === 403) {
+      redirectToLoginFor403();
       return;
     }
 
@@ -173,6 +196,11 @@ async function loadSixMonthSummary() {
 
     if (response.status === 401) {
       window.location.href = "login.html";
+      return;
+    }
+
+    if (response.status === 403) {
+      redirectToLoginFor403();
       return;
     }
 
