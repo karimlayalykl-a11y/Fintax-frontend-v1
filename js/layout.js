@@ -43,6 +43,8 @@
     nav.appendChild(link);
   });
 
+  loadCurrentUserNavigation(nav);
+
   var signOutWrap = document.createElement("div");
   signOutWrap.className = "app-sidebar-signout";
 
@@ -50,6 +52,18 @@
   signOut.className = "app-nav-link";
   signOut.href = "login.html";
   signOut.textContent = "Sign Out";
+  signOut.addEventListener("click", async function (event) {
+    event.preventDefault();
+    try {
+      await fetch(API_BASE_URL + "/api/v1/auth/logout", {
+        method: "POST",
+        credentials: "include"
+      });
+    } catch (error) {
+      // The login page is still opened even if the logout request cannot reach the server.
+    }
+    window.location.href = "login.html";
+  });
   signOutWrap.appendChild(signOut);
 
   aside.appendChild(brand);
@@ -133,4 +147,41 @@
       setNavigationOpen(false);
     }
   });
+
+  async function loadCurrentUserNavigation(navigation) {
+    try {
+      var response = await fetch(API_BASE_URL + "/api/v1/users/me", {
+        method: "GET",
+        credentials: "include"
+      });
+
+      if (response.status !== 200) {
+        return;
+      }
+
+      var data = await response.json();
+      if (!data.user) {
+        return;
+      }
+
+      var fullName = (data.user.first_name || "") + " " + (data.user.last_name || "");
+      account.textContent = fullName.trim() || "User Account";
+
+      if (data.user.role === "admin") {
+        var adminLink = document.createElement("a");
+        adminLink.className = "app-nav-link";
+        adminLink.href = "admin.html";
+        adminLink.textContent = "Admin Dashboard";
+        if (activePage === "admin") {
+          adminLink.className += " active";
+          adminLink.setAttribute("aria-current", "page");
+        }
+
+        var profileLink = navigation.querySelector('a[href="profile.html"]');
+        navigation.insertBefore(adminLink, profileLink);
+      }
+    } catch (error) {
+      account.textContent = "User Account";
+    }
+  }
 }());

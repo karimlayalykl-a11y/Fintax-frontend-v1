@@ -65,7 +65,7 @@ async function calculateEmployeeTax() {
   calculateEmployeeTaxButton.disabled = true;
 
   try {
-    var response = await fetch("http://localhost:3000/api/v1/tax/calculate", {
+    var response = await fetch(API_BASE_URL + "/api/v1/tax/calculate", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -101,7 +101,7 @@ async function calculateFreelancerTax() {
   calculateFreelancerTaxButton.disabled = true;
 
   try {
-    var response = await fetch("http://localhost:3000/api/v1/tax/freelancer/calculate", {
+    var response = await fetch(API_BASE_URL + "/api/v1/tax/freelancer/calculate", {
       method: "POST",
       credentials: "include"
     });
@@ -209,7 +209,7 @@ function showFreelancerResults(result) {
 
 async function loadTaxHistory() {
   try {
-    var response = await fetch("http://localhost:3000/api/v1/tax/history", {
+    var response = await fetch(API_BASE_URL + "/api/v1/tax/history", {
       method: "GET",
       credentials: "include"
     });
@@ -275,7 +275,7 @@ async function loadAnnualTaxSummary() {
 
   try {
     var response = await fetch(
-      "http://localhost:3000/api/v1/reports/tax-summary?year=" + year,
+      API_BASE_URL + "/api/v1/reports/tax-summary?year=" + year,
       {
         method: "GET",
         credentials: "include"

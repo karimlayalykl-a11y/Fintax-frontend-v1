@@ -68,7 +68,7 @@ registerForm.addEventListener("submit", async function (event) {
   createAccountButton.textContent = "Creating Account...";
 
   try {
-    var response = await fetch("http://localhost:3000/api/v1/auth/register", {
+    var response = await fetch(API_BASE_URL + "/api/v1/auth/register", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"

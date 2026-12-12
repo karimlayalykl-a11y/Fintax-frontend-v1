@@ -4,7 +4,7 @@ var recentTransactionsTable = document.getElementById("recentTransactionsTable")
 var monthlySummaryTable = document.getElementById("monthlySummaryTable");
 var dashboardMessage = document.getElementById("dashboardMessage");
 
-var apiBaseUrl = "http://localhost:3000/api/v1/dashboard";
+var apiBaseUrl = API_BASE_URL + "/api/v1/dashboard";
 
 loadDashboard();
 

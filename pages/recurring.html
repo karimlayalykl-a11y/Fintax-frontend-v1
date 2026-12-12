@@ -73,9 +73,8 @@
           </table>
         </div>
       </section>
-    </div>
 
-    <div class="modal fade" id="recurringIncomeModal" tabindex="-1" aria-labelledby="recurringIncomeModalTitle" aria-hidden="true">
+      <div class="modal fade" id="recurringIncomeModal" tabindex="-1" aria-labelledby="recurringIncomeModalTitle" aria-hidden="true">
       <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
           <div class="modal-header">
@@ -141,87 +140,89 @@
           </form>
         </div>
       </div>
-    </div>
+      </div>
 
-    <div class="modal fade" id="recurringExpenseModal" tabindex="-1" aria-labelledby="recurringExpenseModalTitle" aria-hidden="true">
-      <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h2 class="modal-title fs-5" id="recurringExpenseModalTitle">Add Recurring Expense</h2>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      <div class="modal fade" id="recurringExpenseModal" tabindex="-1" aria-labelledby="recurringExpenseModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h2 class="modal-title fs-5" id="recurringExpenseModalTitle">Add Recurring Expense</h2>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="recurringExpenseForm" novalidate>
+              <div class="modal-body">
+                <div id="recurringExpenseFormMessage" class="alert d-none" role="alert"></div>
+                <div class="mb-3">
+                  <label for="recurringExpenseName" class="form-label">Expense Name</label>
+                  <input type="text" class="form-control" id="recurringExpenseName" required>
+                </div>
+                <div class="mb-3">
+                  <label for="recurringExpenseCategory" class="form-label">Expense Category</label>
+                  <select class="form-select" id="recurringExpenseCategory" required>
+                    <option value="">Select a category</option>
+                  </select>
+                </div>
+                <div class="row g-3">
+                  <div class="col-sm-6">
+                    <label for="recurringExpenseType" class="form-label">Expense Type</label>
+                    <select class="form-select" id="recurringExpenseType" required>
+                      <option value="">Select type</option>
+                      <option value="personal">Personal</option>
+                      <option value="business">Business</option>
+                    </select>
+                  </div>
+                  <div class="col-sm-6">
+                    <label for="recurringExpenseAmount" class="form-label">Amount</label>
+                    <input type="number" class="form-control" id="recurringExpenseAmount" min="0.01" step="0.01" required>
+                  </div>
+                </div>
+                <div class="row g-3 mt-1">
+                  <div class="col-sm-6">
+                    <label for="recurringExpenseCurrency" class="form-label">Currency</label>
+                    <input type="text" class="form-control" id="recurringExpenseCurrency" value="EGP" maxlength="3">
+                  </div>
+                  <div class="col-sm-6">
+                    <label for="recurringExpenseFrequency" class="form-label">Frequency</label>
+                    <select class="form-select" id="recurringExpenseFrequency" required>
+                      <option value="weekly">Weekly</option>
+                      <option value="monthly">Monthly</option>
+                      <option value="annually">Annually</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="row g-3 mt-1">
+                  <div class="col-sm-6">
+                    <label for="recurringExpenseDay" class="form-label">Day of Month</label>
+                    <input type="number" class="form-control" id="recurringExpenseDay" min="1" max="31">
+                  </div>
+                  <div class="col-sm-6">
+                    <label for="recurringExpenseStartDate" class="form-label">Start Date</label>
+                    <input type="date" class="form-control" id="recurringExpenseStartDate" required>
+                  </div>
+                </div>
+                <div class="row g-3 mt-1">
+                  <div class="col-sm-6">
+                    <label for="recurringExpenseEndDate" class="form-label">End Date (optional)</label>
+                    <input type="date" class="form-control" id="recurringExpenseEndDate">
+                  </div>
+                  <div class="col-sm-6">
+                    <label for="recurringExpenseNextDate" class="form-label">Next Expected Date</label>
+                    <input type="date" class="form-control" id="recurringExpenseNextDate" required>
+                  </div>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" class="btn btn-primary" id="saveRecurringExpenseButton">Save Expense</button>
+              </div>
+            </form>
           </div>
-          <form id="recurringExpenseForm" novalidate>
-            <div class="modal-body">
-              <div id="recurringExpenseFormMessage" class="alert d-none" role="alert"></div>
-              <div class="mb-3">
-                <label for="recurringExpenseName" class="form-label">Expense Name</label>
-                <input type="text" class="form-control" id="recurringExpenseName" required>
-              </div>
-              <div class="mb-3">
-                <label for="recurringExpenseCategory" class="form-label">Expense Category</label>
-                <select class="form-select" id="recurringExpenseCategory" required>
-                  <option value="">Select a category</option>
-                </select>
-              </div>
-              <div class="row g-3">
-                <div class="col-sm-6">
-                  <label for="recurringExpenseType" class="form-label">Expense Type</label>
-                  <select class="form-select" id="recurringExpenseType" required>
-                    <option value="">Select type</option>
-                    <option value="personal">Personal</option>
-                    <option value="business">Business</option>
-                  </select>
-                </div>
-                <div class="col-sm-6">
-                  <label for="recurringExpenseAmount" class="form-label">Amount</label>
-                  <input type="number" class="form-control" id="recurringExpenseAmount" min="0.01" step="0.01" required>
-                </div>
-              </div>
-              <div class="row g-3 mt-1">
-                <div class="col-sm-6">
-                  <label for="recurringExpenseCurrency" class="form-label">Currency</label>
-                  <input type="text" class="form-control" id="recurringExpenseCurrency" value="EGP" maxlength="3">
-                </div>
-                <div class="col-sm-6">
-                  <label for="recurringExpenseFrequency" class="form-label">Frequency</label>
-                  <select class="form-select" id="recurringExpenseFrequency" required>
-                    <option value="weekly">Weekly</option>
-                    <option value="monthly">Monthly</option>
-                    <option value="annually">Annually</option>
-                  </select>
-                </div>
-              </div>
-              <div class="row g-3 mt-1">
-                <div class="col-sm-6">
-                  <label for="recurringExpenseDay" class="form-label">Day of Month</label>
-                  <input type="number" class="form-control" id="recurringExpenseDay" min="1" max="31">
-                </div>
-                <div class="col-sm-6">
-                  <label for="recurringExpenseStartDate" class="form-label">Start Date</label>
-                  <input type="date" class="form-control" id="recurringExpenseStartDate" required>
-                </div>
-              </div>
-              <div class="row g-3 mt-1">
-                <div class="col-sm-6">
-                  <label for="recurringExpenseEndDate" class="form-label">End Date (optional)</label>
-                  <input type="date" class="form-control" id="recurringExpenseEndDate">
-                </div>
-                <div class="col-sm-6">
-                  <label for="recurringExpenseNextDate" class="form-label">Next Expected Date</label>
-                  <input type="date" class="form-control" id="recurringExpenseNextDate" required>
-                </div>
-              </div>
-            </div>
-            <div class="modal-footer">
-              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-              <button type="submit" class="btn btn-primary" id="saveRecurringExpenseButton">Save Expense</button>
-            </div>
-          </form>
         </div>
       </div>
     </div>
 
     <script src="../bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/config.js"></script>
     <script src="../js/layout.js"></script>
     <script src="../js/recurring.js"></script>
   </body>

@@ -39,7 +39,7 @@ loginForm.addEventListener("submit", async function (event) {
   signInButton.textContent = "Signing In...";
 
   try {
-    var response = await fetch("http://localhost:3000/api/v1/auth/login", {
+    var response = await fetch(API_BASE_URL + "/api/v1/auth/login", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -55,7 +55,11 @@ loginForm.addEventListener("submit", async function (event) {
 
     if (response.status === 200) {
       showMessage("Login successful.", "alert-success");
-      window.location.href = "dashboard.html";
+      if (data.user && data.user.role === "admin") {
+        window.location.href = "admin.html";
+      } else {
+        window.location.href = "dashboard.html";
+      }
     } else if (response.status === 401) {
       showMessage("Invalid email or password.", "alert-danger");
     } else if (response.status === 403) {

@@ -9,8 +9,21 @@ var recurringExpenseList = [];
 var editingRecurringIncomeId = null;
 var editingRecurringExpenseId = null;
 
-var incomeModal = new bootstrap.Modal(document.getElementById("recurringIncomeModal"));
-var expenseModal = new bootstrap.Modal(document.getElementById("recurringExpenseModal"));
+var incomeModal = null;
+var expenseModal = null;
+
+function getRecurringModal(elementId) {
+  var element = document.getElementById(elementId);
+  if (!element || typeof bootstrap === "undefined" || !bootstrap.Modal) {
+    return null;
+  }
+
+  try {
+    return bootstrap.Modal.getOrCreateInstance(element);
+  } catch (error) {
+    return null;
+  }
+}
 
 document.getElementById("openAddRecurringIncomeButton").addEventListener("click", function () {
   openRecurringIncomeModal();
@@ -41,7 +54,7 @@ async function loadRecurringPage() {
 
 async function loadIncomeCategories() {
   try {
-    var response = await fetch("http://localhost:3000/api/v1/income/categories", {
+    var response = await fetch(API_BASE_URL + "/api/v1/income/categories", {
       method: "GET",
       credentials: "include"
     });
@@ -70,7 +83,7 @@ async function loadIncomeCategories() {
 
 async function loadExpenseCategories() {
   try {
-    var response = await fetch("http://localhost:3000/api/v1/expense/categories", {
+    var response = await fetch(API_BASE_URL + "/api/v1/expense/categories", {
       method: "GET",
       credentials: "include"
     });
@@ -99,7 +112,7 @@ async function loadExpenseCategories() {
 
 async function loadRecurringIncome() {
   try {
-    var response = await fetch("http://localhost:3000/api/v1/recurring-income", {
+    var response = await fetch(API_BASE_URL + "/api/v1/recurring-income", {
       method: "GET",
       credentials: "include"
     });
@@ -174,7 +187,7 @@ function addIncomeTableListeners() {
 
 async function loadRecurringExpenses() {
   try {
-    var response = await fetch("http://localhost:3000/api/v1/recurring-expenses", {
+    var response = await fetch(API_BASE_URL + "/api/v1/recurring-expenses", {
       method: "GET",
       credentials: "include"
     });
@@ -285,7 +298,12 @@ function openRecurringIncomeModal(id) {
     document.getElementById("recurringIncomeModalTitle").textContent = "Add Recurring Income";
     document.getElementById("saveRecurringIncomeButton").textContent = "Save Income";
   }
-  incomeModal.show();
+  incomeModal = getRecurringModal("recurringIncomeModal");
+  if (incomeModal) {
+    incomeModal.show();
+  } else {
+    showPageMessage("Unable to open the recurring income form.", "alert-danger");
+  }
 }
 
 async function saveRecurringIncome() {
@@ -364,7 +382,12 @@ function openRecurringExpenseModal(id) {
     document.getElementById("recurringExpenseModalTitle").textContent = "Add Recurring Expense";
     document.getElementById("saveRecurringExpenseButton").textContent = "Save Expense";
   }
-  expenseModal.show();
+  expenseModal = getRecurringModal("recurringExpenseModal");
+  if (expenseModal) {
+    expenseModal.show();
+  } else {
+    showPageMessage("Unable to open the recurring expense form.", "alert-danger");
+  }
 }
 
 async function saveRecurringExpense() {
@@ -418,10 +441,10 @@ async function sendRecurringRequest(id, type, body, modal, messageId, successMes
   var buttonId = "";
 
   if (type === "income") {
-    url = "http://localhost:3000/api/v1/recurring-income";
+    url = API_BASE_URL + "/api/v1/recurring-income";
     buttonId = "saveRecurringIncomeButton";
   } else {
-    url = "http://localhost:3000/api/v1/recurring-expenses";
+    url = API_BASE_URL + "/api/v1/recurring-expenses";
     buttonId = "saveRecurringExpenseButton";
   }
 
@@ -447,7 +470,9 @@ async function sendRecurringRequest(id, type, body, modal, messageId, successMes
 
     var data = await response.json();
     if (response.status === 200 || response.status === 201) {
-      modal.hide();
+      if (modal) {
+        modal.hide();
+      }
       showPageMessage(data.message || successMessage, "alert-success");
       if (type === "income") {
         await loadRecurringIncome();
@@ -479,7 +504,7 @@ async function deleteRecurringExpense(id) {
 }
 
 async function deleteRecurringRecord(type, id) {
-  var url = "http://localhost:3000/api/v1/recurring-" + (type === "income" ? "income" : "expenses") + "/" + id;
+  var url = API_BASE_URL + "/api/v1/recurring-" + (type === "income" ? "income" : "expenses") + "/" + id;
   try {
     var response = await fetch(url, {
       method: "DELETE",
